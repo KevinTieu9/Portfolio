@@ -2,7 +2,7 @@
 
 Kevin Tieu
 
-Selected projects. More work is on [kevintieu.dev](https://kevintieu.dev).
+Selected projects. More work is on [Source](https://github.com/KevinTieu9/Portfolio/tree/main/Source).
 
 ## Contents
 
