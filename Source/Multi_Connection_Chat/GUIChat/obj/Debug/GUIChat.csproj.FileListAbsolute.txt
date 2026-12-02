@@ -1,0 +1,11 @@
+C:\Users\Kevin\Documents\Github\Portfolio\Source\Multi_Connection_Chat\GUIChat\obj\Debug\GUIChat.csproj.AssemblyReference.cache
+C:\Users\Kevin\Documents\Github\Portfolio\Source\Multi_Connection_Chat\GUIChat\obj\Debug\GUIChat.Form1.resources
+C:\Users\Kevin\Documents\Github\Portfolio\Source\Multi_Connection_Chat\GUIChat\obj\Debug\GUIChat.Form2.resources
+C:\Users\Kevin\Documents\Github\Portfolio\Source\Multi_Connection_Chat\GUIChat\obj\Debug\GUIChat.Properties.Resources.resources
+C:\Users\Kevin\Documents\Github\Portfolio\Source\Multi_Connection_Chat\GUIChat\obj\Debug\GUIChat.csproj.GenerateResource.cache
+C:\Users\Kevin\Documents\Github\Portfolio\Source\Multi_Connection_Chat\GUIChat\obj\Debug\GUIChat.csproj.CoreCompileInputs.cache
+C:\Users\Kevin\Documents\Github\Portfolio\Source\Multi_Connection_Chat\GUIChat\bin\Debug\GUIChat.exe.config
+C:\Users\Kevin\Documents\Github\Portfolio\Source\Multi_Connection_Chat\GUIChat\bin\Debug\GUIChat.exe
+C:\Users\Kevin\Documents\Github\Portfolio\Source\Multi_Connection_Chat\GUIChat\bin\Debug\GUIChat.pdb
+C:\Users\Kevin\Documents\Github\Portfolio\Source\Multi_Connection_Chat\GUIChat\obj\Debug\GUIChat.exe
+C:\Users\Kevin\Documents\Github\Portfolio\Source\Multi_Connection_Chat\GUIChat\obj\Debug\GUIChat.pdb

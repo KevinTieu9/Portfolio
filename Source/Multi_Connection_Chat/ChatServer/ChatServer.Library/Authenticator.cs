@@ -25,6 +25,13 @@ namespace ChatServer.Library
         public ILogger Logger { get; set; }
         public Server Server { get; set; }
 
+        /*
+         * Authenticator
+         * Create an authenticator object. The listen port and server reference
+         * are set later by the server.
+         *
+         * return nothing
+         */
         public Authenticator()
         {
         }
@@ -88,7 +95,12 @@ namespace ChatServer.Library
                     byte[] passwordBytes = reader.ReadBytes(passwordLength);
                     string password = Encoding.UTF8.GetString(passwordBytes);
 
-                    //TODO validate
+                    // Simple credential check (course-level stand-in for a real store).
+                    if (userName.Length == 0 || password != "secret")
+                    {
+                        Logger.Log("Authentication failed for user {0}", userName);
+                        continue;
+                    }
 
                     //assign access key
                     string address = ((IPEndPoint)client.Client.RemoteEndPoint).Address.ToString();
@@ -97,11 +109,15 @@ namespace ChatServer.Library
                         AuthString = GenerateAccessKey(),
                         Name = userName
                     };
-                    Server.ActiveUsers[user.AuthString] = user;
+                    lock (Server.UsersLock)
+                    {
+                        Server.ActiveUsers[user.AuthString] = user;
+                    }
 
                     //return access key to client
                     writer.Write(IPAddress.HostToNetworkOrder(user.AuthString.Length));
                     writer.Write(Encoding.UTF8.GetBytes(user.AuthString));
+                    Server.BroadcastUserList();
 
                 }
                 catch (Exception ex)
@@ -121,6 +137,12 @@ namespace ChatServer.Library
             }
         }
 
+        /*
+         * GenerateAccessKey
+         * Create a random 32-byte access key and return it as a Base64 string.
+         *
+         * return the Base64-encoded access key
+         */
         public static string GenerateAccessKey()
         {
             var key = new byte[32];

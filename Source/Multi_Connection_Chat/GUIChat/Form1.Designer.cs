@@ -75,7 +75,6 @@ private void InitializeComponent()
             this.label1.Size = new System.Drawing.Size(85, 13);
             this.label1.TabIndex = 5;
             this.label1.Text = "Input IP Address";
-            this.label1.Click += new System.EventHandler(this.Label1_Click);
             // 
             // label2
             // 

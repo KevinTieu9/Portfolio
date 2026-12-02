@@ -1,0 +1,10 @@
+C:\Users\Kevin\Documents\Github\Portfolio\Source\Multi_Connection_Chat\ChatServer\ChatServer.Library\bin\Debug\netcoreapp3.1\ChatServer.Library.deps.json
+C:\Users\Kevin\Documents\Github\Portfolio\Source\Multi_Connection_Chat\ChatServer\ChatServer.Library\bin\Debug\netcoreapp3.1\ChatServer.Library.dll
+C:\Users\Kevin\Documents\Github\Portfolio\Source\Multi_Connection_Chat\ChatServer\ChatServer.Library\bin\Debug\netcoreapp3.1\ChatServer.Library.pdb
+C:\Users\Kevin\Documents\Github\Portfolio\Source\Multi_Connection_Chat\ChatServer\ChatServer.Library\obj\Debug\netcoreapp3.1\ChatServer.Library.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Kevin\Documents\Github\Portfolio\Source\Multi_Connection_Chat\ChatServer\ChatServer.Library\obj\Debug\netcoreapp3.1\ChatServer.Library.AssemblyInfoInputs.cache
+C:\Users\Kevin\Documents\Github\Portfolio\Source\Multi_Connection_Chat\ChatServer\ChatServer.Library\obj\Debug\netcoreapp3.1\ChatServer.Library.AssemblyInfo.cs
+C:\Users\Kevin\Documents\Github\Portfolio\Source\Multi_Connection_Chat\ChatServer\ChatServer.Library\obj\Debug\netcoreapp3.1\ChatServer.Library.csproj.CoreCompileInputs.cache
+C:\Users\Kevin\Documents\Github\Portfolio\Source\Multi_Connection_Chat\ChatServer\ChatServer.Library\obj\Debug\netcoreapp3.1\ChatServer.Library.sourcelink.json
+C:\Users\Kevin\Documents\Github\Portfolio\Source\Multi_Connection_Chat\ChatServer\ChatServer.Library\obj\Debug\netcoreapp3.1\ChatServer.Library.dll
+C:\Users\Kevin\Documents\Github\Portfolio\Source\Multi_Connection_Chat\ChatServer\ChatServer.Library\obj\Debug\netcoreapp3.1\ChatServer.Library.pdb

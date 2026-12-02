@@ -23,18 +23,37 @@ namespace ChatServer.Library
         public int Id { get; set; }
         public ILogger Logger { get; set; }
         private Queue<KeyValuePair<ChatUser, string>> PendingMessages { get; set; }
+        private readonly object queueLock = new object();
         public Server Server { get; set; }
         public bool IsRunning { get; set; }
         public TcpListener Listener { get; set; }
 
+        /*
+         * Broadcaster
+         * Create a broadcaster and initialize its pending-message queue.
+         *
+         * return nothing
+         */
         public Broadcaster()
         {
             PendingMessages = new Queue<KeyValuePair<ChatUser, string>>();
         }
 
+        /*
+         * AddMessage
+         * Place a message from one user onto this broadcaster's queue
+         * so it can be sent to connected clients.
+         *
+         * user    - the client that sent the message
+         * message - the text to broadcast
+         * return nothing
+         */
         public void AddMessage(ChatUser user, string message)
         {
-            PendingMessages.Enqueue(new KeyValuePair<ChatUser, string>(user, message));
+            lock (queueLock)
+            {
+                PendingMessages.Enqueue(new KeyValuePair<ChatUser, string>(user, message));
+            }
         }
 
         /*
@@ -80,26 +99,41 @@ namespace ChatServer.Library
                     byte[] authKeyBytes = reader.ReadBytes(authKeyLength);
                     string authKey = Encoding.UTF8.GetString(authKeyBytes);
 
-                    if (Server.ActiveUsers.ContainsKey(authKey) == true)
-                    { 
-                        while(true)
+                    bool known = false;
+                    lock (Server.UsersLock)
+                    {
+                        known = Server.ActiveUsers.ContainsKey(authKey);
+                    }
+                    if (known)
+                    {
+                        AddMessage(new ChatUser() { Name = "*users" }, Server.GetUserList());
+                        while (true)
                         {
-                            if(PendingMessages.Count > 0)
+                            KeyValuePair<ChatUser, string> message;
+                            lock (queueLock)
                             {
-                                var message = PendingMessages.Dequeue();
-                                byte[] userBytes = Encoding.UTF8.GetBytes(message.Key.Name);
-                                writer.Write(IPAddress.HostToNetworkOrder(userBytes.Length));
-                                writer.Write(userBytes);
-
-                                byte[] messageBytes = Encoding.UTF8.GetBytes(message.Value);
-                                writer.Write(IPAddress.HostToNetworkOrder(messageBytes.Length));
-                                writer.Write(messageBytes);
-                                stream.Flush();
+                                if (PendingMessages.Count == 0)
+                                {
+                                    message = new KeyValuePair<ChatUser, string>(null, null);
+                                }
+                                else
+                                {
+                                    message = PendingMessages.Dequeue();
+                                }
                             }
-                            else
+                            if (message.Key == null)
                             {
                                 Thread.Sleep(500);
+                                continue;
                             }
+                            byte[] userBytes = Encoding.UTF8.GetBytes(message.Key.Name);
+                            writer.Write(IPAddress.HostToNetworkOrder(userBytes.Length));
+                            writer.Write(userBytes);
+
+                            byte[] messageBytes = Encoding.UTF8.GetBytes(message.Value ?? "");
+                            writer.Write(IPAddress.HostToNetworkOrder(messageBytes.Length));
+                            writer.Write(messageBytes);
+                            stream.Flush();
                         }
                     }
 

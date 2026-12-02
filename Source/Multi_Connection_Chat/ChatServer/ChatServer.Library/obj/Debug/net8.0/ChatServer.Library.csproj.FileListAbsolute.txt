@@ -1,0 +1,13 @@
+C:\Users\Kevin\Documents\Github\Portfolio\Source\Multi_Connection_Chat\ChatServer\ChatServer.Library\bin\Debug\net8.0\ChatServer.Library.deps.json
+C:\Users\Kevin\Documents\Github\Portfolio\Source\Multi_Connection_Chat\ChatServer\ChatServer.Library\bin\Debug\net8.0\ChatServer.Library.dll
+C:\Users\Kevin\Documents\Github\Portfolio\Source\Multi_Connection_Chat\ChatServer\ChatServer.Library\bin\Debug\net8.0\ChatServer.Library.pdb
+C:\Users\Kevin\Documents\Github\Portfolio\Source\Multi_Connection_Chat\ChatServer\ChatServer.Library\obj\Debug\net8.0\ChatServer.Library.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Kevin\Documents\Github\Portfolio\Source\Multi_Connection_Chat\ChatServer\ChatServer.Library\obj\Debug\net8.0\ChatServer.Library.AssemblyInfoInputs.cache
+C:\Users\Kevin\Documents\Github\Portfolio\Source\Multi_Connection_Chat\ChatServer\ChatServer.Library\obj\Debug\net8.0\ChatServer.Library.AssemblyInfo.cs
+C:\Users\Kevin\Documents\Github\Portfolio\Source\Multi_Connection_Chat\ChatServer\ChatServer.Library\obj\Debug\net8.0\ChatServer.Library.csproj.CoreCompileInputs.cache
+C:\Users\Kevin\Documents\Github\Portfolio\Source\Multi_Connection_Chat\ChatServer\ChatServer.Library\obj\Debug\net8.0\ChatServer.Library.sourcelink.json
+C:\Users\Kevin\Documents\Github\Portfolio\Source\Multi_Connection_Chat\ChatServer\ChatServer.Library\obj\Debug\net8.0\ChatServer.Library.dll
+C:\Users\Kevin\Documents\Github\Portfolio\Source\Multi_Connection_Chat\ChatServer\ChatServer.Library\obj\Debug\net8.0\refint\ChatServer.Library.dll
+C:\Users\Kevin\Documents\Github\Portfolio\Source\Multi_Connection_Chat\ChatServer\ChatServer.Library\obj\Debug\net8.0\ChatServer.Library.pdb
+C:\Users\Kevin\Documents\Github\Portfolio\Source\Multi_Connection_Chat\ChatServer\ChatServer.Library\obj\Debug\net8.0\ref\ChatServer.Library.dll
+C:\Users\Kevin\Documents\Github\Portfolio\Source\Multi_Connection_Chat\ChatServer\ChatServer.Library\obj\Debug\net8.0\ChatServ.65A9EEDB.Up2Date

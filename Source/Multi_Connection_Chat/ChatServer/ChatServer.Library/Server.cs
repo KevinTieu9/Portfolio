@@ -21,6 +21,7 @@ namespace ChatServer.Library
     public class Server
     {
         public Dictionary<string, ChatUser> ActiveUsers { get; set; }
+        public object UsersLock { get; } = new object();
         public ILogger Logger
         {
             get
@@ -104,6 +105,43 @@ namespace ChatServer.Library
          * user    - the client that sent the message
          * message - the text that was received
          */
+        /*
+         * GetUserList
+         * Return the names of the users who are signed in.
+         *
+         * return the names, one per line
+         */
+        public string GetUserList()
+        {
+            lock (UsersLock)
+            {
+                var names = new System.Collections.Generic.List<string>();
+                foreach (var user in ActiveUsers.Values)
+                {
+                    names.Add(user.Name);
+                }
+                names.Sort();
+                return string.Join(Environment.NewLine, names.ToArray());
+            }
+        }
+
+        /*
+         * BroadcastUserList
+         * Send the current name list to every connected client.
+         *
+         * return nothing
+         */
+        public void BroadcastUserList()
+        {
+            var notice = new ChatUser();
+            notice.Name = "*users";
+            string names = GetUserList();
+            foreach (var broadcaster in _broadcasters)
+            {
+                broadcaster.AddMessage(notice, names);
+            }
+        }
+
         public void MessageReceived(ChatUser user, string message)
         {
             foreach (var broadcaster in _broadcasters)

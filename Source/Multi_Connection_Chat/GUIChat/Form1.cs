@@ -8,6 +8,7 @@
  */
 
 using System;
+using System.IO;
 using System.Collections;
 using System.Net;
 using System.Net.Sockets;
@@ -22,7 +23,7 @@ public partial class Form1 : Form
         private const int WritePort = 3462;
         private const int ReadPort = 3463;
 
-        private static string authKey = "";
+        public static string AuthKey = "";
         private static ArrayList messages = new ArrayList();
 
         public static string InputAddress = "";
@@ -33,17 +34,36 @@ public partial class Form1 : Form
          * Form1
          * Build the login form. The address, username, and password boxes
          * are filled in by the designer. This method only starts the form.
+         *
+         * return nothing
          */
         public Form1()
         {
             InitializeComponent();
         }
 
+        /*
+         * CloseButton_Click
+         * Close the login form when the user clicks the close button.
+         *
+         * sender - the control that raised the event
+         * e      - the event arguments
+         * return nothing
+         */
         private void CloseButton_Click(object sender, EventArgs e)
         {
             Close();
         }
 
+        /*
+         * HelloButton_Click
+         * Read the address, username, and password, connect to the
+         * authentication port, and open the chat window if login succeeds.
+         *
+         * sender - the control that raised the event
+         * e      - the event arguments
+         * return nothing
+         */
         public void HelloButton_Click(object sender, EventArgs e)
         {
             InputAddress = AddressText.Text;
@@ -68,7 +88,7 @@ public partial class Form1 : Form
                     // Receive auth token
                     int authLength = IPAddress.NetworkToHostOrder(reader.ReadInt32());
                     byte[] authBytes = reader.ReadBytes(authLength);
-                    authKey = Encoding.UTF8.GetString(authBytes);
+                    AuthKey = Encoding.UTF8.GetString(authBytes);
                 }
 
                 // Authentication succeeded; open chat form

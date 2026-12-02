@@ -1,0 +1,8 @@
+is_global = true
+build_property.RootNamespace = ChatServer.Terminal
+build_property.ProjectDir = C:\Users\Kevin\Documents\Github\Portfolio\Source\Multi_Connection_Chat\ChatServer\ChatServer.Terminal\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.CsWinRTUseWindowsUIXamlProjections = false
+build_property.EffectiveAnalysisLevelStyle = 
+build_property.EnableCodeStyleSeverity = 
