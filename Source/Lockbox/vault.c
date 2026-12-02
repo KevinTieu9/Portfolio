@@ -77,15 +77,6 @@ const char *base_name(const char *path)
     return slash + 1;
 }
 
-/*
- * join_vault_file
- * Build a path under the vault folder for the given file name.
- *
- * path_buffer - where to write the path
- * path_size   - how many bytes fit in path_buffer
- * file_name   - the file name to append
- * return 0 if it worked, 1 if the path is too long
- */
 static int join_vault_file(char *path_buffer, size_t path_size,
                            const char *file_name)
 {
@@ -155,31 +146,31 @@ int is_bookkeeping_name(const char *entry_name)
     if (strcmp(entry_name, INDEX_BIN_NAME) == 0) {
         return 1;
     }
+    if (strcmp(entry_name, STATS_FILE_NAME) == 0) {
+        return 1;
+    }
+    if (strcmp(entry_name, FIFO_FILE_NAME) == 0) {
+        return 1;
+    }
     return 0;
 }
 
-/*
- * make_index_path
- * Build the path to the text index file.
- *
- * path_buffer - where to write the path
- * path_size   - how many bytes fit in path_buffer
- * return 0 if it worked, 1 if the path is too long
- */
 int make_index_path(char *path_buffer, size_t path_size)
 {
     return join_vault_file(path_buffer, path_size, INDEX_FILE_NAME);
 }
 
-/*
- * make_index_bin_path
- * Build the path to the binary index file.
- *
- * path_buffer - where to write the path
- * path_size   - how many bytes fit in path_buffer
- * return 0 if it worked, 1 if the path is too long
- */
 int make_index_bin_path(char *path_buffer, size_t path_size)
 {
     return join_vault_file(path_buffer, path_size, INDEX_BIN_NAME);
+}
+
+int make_stats_path(char *path_buffer, size_t path_size)
+{
+    return join_vault_file(path_buffer, path_size, STATS_FILE_NAME);
+}
+
+int make_fifo_path(char *path_buffer, size_t path_size)
+{
+    return join_vault_file(path_buffer, path_size, FIFO_FILE_NAME);
 }

@@ -16,6 +16,9 @@
 #include "screen.h"
 #include "index.h"
 #include "process.h"
+#include "ipc.h"
+#include "fifo.h"
+#include "serve.h"
 
 #include <stdio.h>
 #include <string.h>
@@ -83,6 +86,25 @@ int main(int argument_count, char *argument_list[])
     }
     if (strcmp(argument_list[first_command_index], "index") == 0) {
         return command_index();
+    }
+    if (strcmp(argument_list[first_command_index], "status") == 0) {
+        return command_status();
+    }
+    if (strcmp(argument_list[first_command_index], "hash") == 0) {
+        if (first_command_index + 1 >= argument_count) {
+            print_usage(argument_list[0]);
+            return 1;
+        }
+        return command_hash(argument_list[first_command_index + 1]);
+    }
+    if (strcmp(argument_list[first_command_index], "stats") == 0) {
+        return command_stats();
+    }
+    if (strcmp(argument_list[first_command_index], "fifo") == 0) {
+        return command_fifo();
+    }
+    if (strcmp(argument_list[first_command_index], "serve") == 0) {
+        return command_serve();
     }
     fprintf(stderr, "unknown command: %s\n",
             argument_list[first_command_index]);

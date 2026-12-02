@@ -1,6 +1,5 @@
 # Lockbox
-
-**Course:** Personal Project for CS 375 — Fall 2026  
+**Course:** Personal Project for CS 375 — Fall 2026
 **Author:** Kevin Tieu
 
 ## Overview
@@ -15,31 +14,32 @@ The main program reads command-line options and routes work to modules for copy,
 
 ## Files
 
-Source files in the finished program:
+Source files the program may include:
 
 | File | Description |
 |------|-------------|
 | `main.c`, `lockbox.h` | Entry point and shared definitions |
+| `client.c` | Client for the server |
 | `commands.c/.h` | Command dispatch |
 | `copy.c/.h` | File copy |
 | `env.c/.h` | Environment handling |
-| `index.c/.h` | Binary index |
-| `log.c/.h` | Activity log |
-| `process.c/.h` | Process control |
-| `term.c/.h` | Terminal attributes |
-| `menu.c/.h` | Menu interface |
-| `vault.c/.h` | Vault storage |
-| `ipc.c/.h` | Shared-memory counters with process-shared semaphore |
 | `fifo.c/.h` | Named-pipe support |
+| `index.c/.h` | Binary index |
+| `ipc.c/.h` | Shared-memory counters with process-shared semaphore |
+| `log.c/.h` | Activity log |
+| `menu.c/.h` | Menu interface |
+| `process.c/.h` | Process control |
+| `screen.c/.h` | Terminal file list, arrow keys, q to quit |
 | `serve.c/.h` | Multi-threaded server |
-| `client.c` | Client for the server |
+| `term.c/.h` | Terminal attributes |
+| `vault.c/.h` | Vault storage |
 
 ## Techniques
 
 - File I/O and binary records
 - `getopt` for options
 - Process control
-- Terminal attributes (termios)
+- Terminal attributes (`termios`)
 - Memory-mapped shared statistics protected by a process-shared semaphore
 - Named pipes (FIFOs)
 - POSIX threads (one thread per client)
@@ -48,6 +48,6 @@ Source files in the finished program:
 ## Build and Run
 
 ```bash
+sudo apt install build-essential libncurses-dev
 make
-./Tieu_K_lockbox
-```
+./lockbox

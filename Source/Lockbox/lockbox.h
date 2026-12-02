@@ -19,6 +19,10 @@
 #define LOG_LINE_SIZE 640  /* size of one log line */
 #define INDEX_FILE_NAME "index.txt"  /* text index inside the vault */
 #define INDEX_BIN_NAME "index.bin"  /* binary index inside the vault */
+#define STATS_FILE_NAME "stats.map"  /* shared counter file */
+#define FIFO_FILE_NAME "lockbox.fifo"  /* named pipe inside the vault */
+#define SERVE_PORT 13750  /* localhost TCP port */
+#define SERVE_BACKLOG 4  /* listen queue length */
 #define SCREEN_MAX_FILES 128  /* names the file list can show */
 
 #endif

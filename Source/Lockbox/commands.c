@@ -14,6 +14,7 @@
 #include "log.h"
 #include "copy.h"
 #include "index.h"
+#include "ipc.h"
 
 #include <stdio.h>
 #include <string.h>
@@ -27,7 +28,6 @@
  * How to run this program. Writes to stderr.
  *
  * program_name - argument_list[0]
- * return nothing
  */
 void print_usage(const char *program_name)
 {
@@ -38,6 +38,11 @@ void print_usage(const char *program_name)
     fprintf(stderr, "  %s env\n", program_name);
     fprintf(stderr, "  %s screen\n", program_name);
     fprintf(stderr, "  %s index\n", program_name);
+    fprintf(stderr, "  %s status\n", program_name);
+    fprintf(stderr, "  %s hash <name>\n", program_name);
+    fprintf(stderr, "  %s stats\n", program_name);
+    fprintf(stderr, "  %s fifo\n", program_name);
+    fprintf(stderr, "  %s serve\n", program_name);
     fprintf(stderr, "  %s -d DIR <command>\n", program_name);
 }
 
@@ -86,6 +91,7 @@ int command_put(const char *source_path)
     snprintf(log_line, sizeof(log_line), "PUT %s -> %s",
              source_path, vault_path);
     log_action(log_line);
+    stats_add_put();
     printf("stored %s\n", vault_path);
     return 0;
 }
@@ -129,6 +135,7 @@ int command_get(const char *stored_name, const char *output_path)
     snprintf(log_line, sizeof(log_line), "GET %s -> %s",
              stored_name, output_path);
     log_action(log_line);
+    stats_add_get();
     printf("wrote %s\n", output_path);
     return 0;
 }
@@ -161,6 +168,7 @@ int command_list(void)
     }
     closedir(vault_folder);
     log_action("LIST");
+    stats_add_list();
     printf("(%d file%s)\n", file_count, file_count == 1 ? "" : "s");
     return 0;
 }

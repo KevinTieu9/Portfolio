@@ -69,5 +69,7 @@ int is_bookkeeping_name(const char *entry_name);
 
 int make_index_path(char *path_buffer, size_t path_size);
 int make_index_bin_path(char *path_buffer, size_t path_size);
+int make_stats_path(char *path_buffer, size_t path_size);
+int make_fifo_path(char *path_buffer, size_t path_size);
 
 #endif

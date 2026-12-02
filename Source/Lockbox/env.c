@@ -42,13 +42,6 @@ const char *vault_directory(void)
  * Set umask so new files are not group or world writable
  * unless we pass a mode to open or mkdir.
  */
-/*
- * apply_start_settings
- * Set the process umask so new files are not group or world writable
- * unless a mode is passed to open or mkdir.
- *
- * return nothing
- */
 void apply_start_settings(void)
 {
     umask(077);
@@ -59,7 +52,6 @@ void apply_start_settings(void)
  * Remember a folder from the -d switch for this run.
  *
  * folder - path typed after -d
- * return nothing
  */
 void set_vault_directory(const char *folder)
 {

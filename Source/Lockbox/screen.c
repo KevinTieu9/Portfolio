@@ -80,6 +80,9 @@ static void draw_file_list(char names[][NAME_BUFFER_SIZE], int file_count,
         }
         row = row + 1;
     }
+    if (highlight_index >= 0 && highlight_index < file_count) {
+        mvprintw(file_count + 4, 2, "selected: %s", names[highlight_index]);
+    }
     refresh();
 }
 

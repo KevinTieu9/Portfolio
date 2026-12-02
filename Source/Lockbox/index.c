@@ -23,13 +23,6 @@ struct vault_record {
     time_t stored_time;
 };
 
-/*
- * lock_descriptor
- * Lock the index file so only one process writes at a time.
- *
- * file_descriptor - open index file
- * return 0 if the lock was taken, -1 if it failed
- */
 static int lock_descriptor(int file_descriptor)
 {
     struct flock lock;
@@ -40,13 +33,6 @@ static int lock_descriptor(int file_descriptor)
     return fcntl(file_descriptor, F_SETLKW, &lock);
 }
 
-/*
- * unlock_descriptor
- * Release the lock on the index file.
- *
- * file_descriptor - open index file
- * return 0 if the lock was released, -1 if it failed
- */
 static int unlock_descriptor(int file_descriptor)
 {
     struct flock lock;

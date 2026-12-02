@@ -31,7 +31,6 @@ int copy_descriptor(int input_descriptor, int output_descriptor)
     ssize_t bytes_left;
     char *write_position;
 
-    /* Read the first chunk */
     bytes_read = read(input_descriptor, buffer, sizeof(buffer));
     while (bytes_read > 0) {
         write_position = buffer;
