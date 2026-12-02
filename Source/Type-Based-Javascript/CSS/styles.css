@@ -1,0 +1,299 @@
+/*
+ * by: Chan Rain, Garrett Willis, Kevin Tieu
+ * Type-Based
+ *
+ * styles.css
+ * Layout and controls for the menu, game, and stats pages.
+ */
+body,
+html {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    font-family: 'Lexend Deca', Arial, Helvetica, sans-serif;
+    background-color: #f2f3f5;
+    overflow: hidden;
+}
+
+body {
+    opacity: 1;
+    transition: all 0.5s;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+a,
+button {
+    font-family: 'Lexend Deca', sans-serif;
+}
+
+#menuLogo {
+    margin: 10px;
+    margin-top: 50px;
+    line-height: 0;
+}
+#menuLogo img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.button-container {
+    margin-top: 50px;
+}
+
+.button-container button {
+    width: 100%;
+    margin: 10px 0 0 0;
+    background-color: transparent;
+    color: black;
+    border: 5px solid black;
+    cursor: pointer;
+    font-size: 25px;
+    padding: 10px;
+    font-weight: 600;
+    position: relative;
+}
+
+.config-container {
+    border: 5px solid black;
+    height: 100%;
+}
+
+.button-container button i {
+    float: left;
+    position: absolute;
+    left: 0;
+    margin-left: 10px;
+}
+
+.w3-container.w3-half {
+    height: 100%;
+    padding: 20px;
+}
+
+table {
+    width: 100%;
+    height: 100%;
+}
+
+table tr td {
+    padding: 10px;
+    margin: 0px;
+
+}
+
+table tr td i {
+    font-size: 17.5px;
+    vertical-align: middle;
+    color: #7a7a7a;
+}
+
+table tr td span {
+    vertical-align: middle;
+    margin-left: 5px;
+}
+
+table tr td p {
+    font-size: 12.5px;
+    margin: 0;
+    color: #7a7a7a;
+    display: inline;
+}
+
+table tr:nth-child(even) {
+    background-color: #dfe3e8;
+}
+
+table tr:nth-child(even) .w3-blurb {
+    background-color: #ced4db;
+    margin-top: 10px;
+    padding: 7.5px;
+    line-height: normal;
+    padding-bottom: 10px;
+}
+
+table tr:nth-child(even) .w3-blurb i {
+    color: #7a7a7a;
+    font-size: 15px;
+    font-weight: 900;
+}
+
+table tr:nth-child(odd) .w3-blurb {
+    background-color: #dfe3e8;
+    margin-top: 10px;
+    padding: 7.5px;
+    line-height: normal;
+    padding-bottom: 10px;
+}
+
+table tr:nth-child(odd) {
+    background-color: #ced4db;
+}
+
+td select {
+    float: right;
+    border: none;
+    padding: 2.5px;
+    vertical-align: middle;
+}
+
+.note {
+    display: inline-block;
+    margin: 0 20px;
+    position: relative;
+}
+
+.note.a {
+    top: -20px;
+}
+
+.note.b {
+    top: -30px;
+}
+
+.note.b:not(.wholeNote) {
+    transform: rotate(180deg);
+    transform-origin: 50% 70px;
+}
+
+.note.c {
+    top: 30px;
+}
+
+.note.c:before {
+    content: "";
+    position: absolute;
+    width: 45px;
+    bottom: 10px;
+    left: -10px;
+    height: 2px;
+    background-color: black;
+}
+
+.note.d {
+    top: 20px;
+}
+
+.note.e {
+    top: 10px;
+}
+
+.note.g {
+    top: -10px;
+}
+
+.wholeNote {
+    background-image: none;
+    height: 20px;
+    width: 25px;
+}
+
+.dottedHalfNote {
+    background-image: none;
+    height: 80px;
+    width: 40px;
+}
+
+.halfNote {
+    background-image: none;
+    height: 80px;
+    width: 25px;
+}
+
+.quarterNote {
+    background-image: none;
+    height: 80px;
+    width: 25px;
+}
+
+.gameSpace {
+    position: absolute;
+    width: 100%;
+    bottom: 30px;
+}
+
+.square {
+    position: absolute;
+    border-radius: 100%;
+    transition: all 0.5s;
+    width: 50px;
+    height: 50px;
+    align-content: center;
+    justify-items: center;
+    display: grid;
+    font-size: 30px;
+    font-family: 'Lexend Deca', sans-serif;
+    font-weight: 900;
+    z-index:1;
+    opacity: 1;
+}
+
+#squareBorder {
+    background-color: transparent;
+    height: 100%;
+    position: absolute;
+    top: 0px;
+    left: 0;
+    z-index: 0;
+    background-image: url("Assets/images/clef.jpg");
+    background-size: cover;
+    width: 200px;
+    border-radius: 0px 25px 25px 0px;
+    overflow:hidden;
+}
+
+#squareBorderGradient {
+    width: 100%;
+    height: 100%;
+    background-image: linear-gradient(to right, #ffffff00, #ff000050, #00800050, #ffffff00);
+}
+
+#gameWord {
+    position: absolute;
+    justify-content: center;
+    font-weight: 600;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    height: 33.333vh;
+    font-size: 60px;
+}
+
+#gameWord span {
+    margin: 10px;
+    transition: all 0.5s 0s, filter 0.5s 1s;
+    color:black;
+}
+
+#gameStartButton {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    border: 1500px solid #ffffff50;
+    z-index: 1000;
+    background-color: #ffffff50;
+    backdrop-filter: blur(5px);
+    cursor: pointer;
+    font-size: 30px;
+    white-space: nowrap;
+    padding: 15px;
+    padding-left: 20px;
+    padding-right: 20px;
+    border-radius: 100vmin;
+}
+#roundControls button { margin-left: 8px; }
+#roundControls label { margin-left: 12px; font-size: 14px; }
+#volumeSlider { width: 120px; vertical-align: middle; }
+
+@media (max-width: 700px) {
+    #menuLogo img { height: 72px; }
+    .w3-container.w3-half { width: 100%; }
+    .titleBar { font-size: 16px; }
+}
