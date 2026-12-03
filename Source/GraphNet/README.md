@@ -1,10 +1,14 @@
-# Project_GraphNet
-# Graph Algorithms and Network Analysis Toolkit
-# Author: Kevin Tieu
-# Description: A Python implementation of core graph algorithms and a network
-# analysis toolkit demonstrating discrete mathematics concepts with real-world
-# applications in routing, social networks, and dependency analysis.
-# Requirements: networkx, matplotlib (optional for visualization)
+# GraphNet: Graph Algorithms and Network Analysis Toolkit
+
+**Author:** Kevin Tieu  
+**Personal project**
+
+A pure-Python toolkit that implements core graph algorithms from first principles and provides a simple command-line analyzer. It demonstrates discrete mathematics concepts with concrete applications in routing, social networks, and dependency analysis. The command-line tool can be used by anyone who has Python installed; no specialized knowledge of the algorithms is required to run the examples.
+
+## Requirements
+
+- Python 3.8+
+- `networkx` and `matplotlib` (optional, only needed for the visualization script)
 
 ## Installation
 
@@ -12,41 +16,64 @@
 pip install -r requirements.txt
 ```
 
-## Usage
+The core modules (`graph_core.py` and `algorithms.py`) have no external dependencies and can be imported directly.
 
-Run the analyzer:
+## Quick Start (CLI)
+
+The analyzer accepts a simple edge-list file (source target [weight]). A sample Humboldt County city network is included.
 
 ```bash
-python graph_analyzer.py
+# Show connected components
+python graph_analyzer.py examples/humboldt_cities.txt
+
+# Degree centrality (which cities are most connected)
+python graph_analyzer.py examples/humboldt_cities.txt --algorithm centrality
+
+# Shortest path with Dijkstra (weights = approximate distances)
+python graph_analyzer.py examples/humboldt_cities.txt --algorithm dijkstra --start Arcata --end Fortuna
+
+# Unweighted path with BFS
+python graph_analyzer.py examples/humboldt_cities.txt --algorithm bfs --start Arcata --end Fortuna
 ```
 
-Or import the modules:
+## Programmatic Use
 
 ```python
 from graph_core import Graph
-from algorithms import breadth_first_search, dijkstra_shortest_path
+from algorithms import dijkstra_shortest_path, reconstruct_path
+
+graph = Graph()
+graph.add_edge("Arcata", "Eureka", 25)
+graph.add_edge("Arcata", "McKinleyville", 8)
+# ...
+
+distances, parent = dijkstra_shortest_path(graph, "Arcata")
+path = reconstruct_path(parent, "Arcata", "Eureka")
+print(path, distances["Eureka"])
 ```
 
 ## Project Structure
 
-- graph_core.py          : Pure Python graph data structure
-- algorithms.py          : Core graph algorithms (BFS, DFS, Dijkstra, centrality)
-- graph_analyzer.py      : Command-line network analysis tool
-- examples/              : Sample edge lists and demonstration scripts
-- tests/                 : Basic correctness tests
-- requirements.txt       : Dependencies
-- README.md              : This file
+| File / Directory       | Purpose                                      |
+|------------------------|----------------------------------------------|
+| `graph_core.py`        | Pure-Python graph (adjacency lists, weighted)|
+| `algorithms.py`        | BFS, DFS, Dijkstra, centrality, components   |
+| `graph_analyzer.py`    | Command-line network analysis tool           |
+| `examples/`            | Sample edge lists and generated visualizations |
+| `tests/`               | Basic correctness tests                      |
+| `visualize_example.py` | Optional NetworkX/matplotlib visualization   |
+| `requirements.txt`     | Optional dependencies                        |
 
-## Mathematical Foundations
+## Algorithms and Real-World Applications
 
-This project implements standard discrete mathematics results from graph theory:
+| Algorithm              | What it does                          | Everyday uses                                      |
+|------------------------|---------------------------------------|----------------------------------------------------|
+| BFS / DFS              | Traversal and reachability            | Social “people you may know”, maze solving, web crawling |
+| Dijkstra               | Single-source shortest paths          | Navigation apps (Google Maps, ride-sharing)        |
+| Degree centrality      | Ranking nodes by connections          | Influence measurement in social networks           |
+| Connected components   | Finding clusters                      | Community detection, dependency grouping           |
 
-- Breadth-first search (BFS) and depth-first search (DFS) for traversal and connectivity
-- Dijkstra's algorithm for single-source shortest paths on weighted graphs with non-negative weights
-- Degree centrality and simple PageRank-style ranking for network analysis
-- Connected components for identifying clusters
-
-Real-world applications include route planning, social influence measurement, and software dependency resolution.
+These are the same families of algorithms that power route planners, friend-suggestion features, and recommendation graphs used by millions of people every day.
 
 ## Visualization
 
@@ -54,4 +81,13 @@ Real-world applications include route planning, social influence measurement, an
 python visualize_example.py
 ```
 
-This produces `examples/humboldt_cities_network.png` using NetworkX and matplotlib.
+This writes `examples/humboldt_cities_network.png` (requires the optional packages).
+
+## Mathematical Foundations
+
+- Breadth-first and depth-first search for traversal and connectivity.
+- Dijkstra’s algorithm for non-negative weighted shortest paths.
+- Degree centrality and simple ranking measures.
+- Connected-components decomposition for cluster identification.
+
+The implementations follow standard graph-theory results and are written for clarity rather than production-scale performance.
